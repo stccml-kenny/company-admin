@@ -5,3 +5,9 @@ dist-ssr
 .env
 .env.*
 src/App.jsx.bak
+.vercel
+.env*
+
+transactions_export_*
+*.zip
+*.bak

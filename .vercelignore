@@ -1,0 +1,5 @@
+﻿node_modules
+transactions_export_*
+*.zip
+*.bak
+.env.local

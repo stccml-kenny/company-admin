@@ -6,6 +6,7 @@ export default function Navbar({
   balance,
   isLoading,
   handleRefreshData,
+  switchUiMode,
   setSelectedCategories,
   setSelectedTypeFilter,
   setSelectedStatusFilter,
@@ -102,7 +103,13 @@ export default function Navbar({
             </div>
           </div>
 
-          <div className="flex justify-end">
+          <div className="flex justify-between items-center gap-2">
+            <button
+              onClick={() => switchUiMode && switchUiMode('desktop')}
+              className="bg-[#111111] hover:bg-[#333333] text-[#F6F4EE] text-xs px-3 py-1.5 rounded-lg font-semibold shadow transition-colors flex items-center gap-1"
+            >
+              🖥️ 電腦／平板版
+            </button>
             <button 
               onClick={handleRefreshData}
               disabled={isLoading}

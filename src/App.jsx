@@ -12,9 +12,31 @@ import CustomersModule from './modules/CustomersModule/CustomersModule'
 import AdvancesModule from './modules/AdvancesModule/AdvancesModule'
 import SalaryModule from './modules/SalaryModule/SalaryModule'
 import ItemOptionsModule from './modules/ItemOptionsModule/ItemOptionsModule'
+import DesktopLayout from './desktop/DesktopLayout'
+import DesktopHome from './desktop/DesktopHome'
+import DesktopAllRecords from './desktop/DesktopAllRecords'
+import DesktopCreateDoc from './desktop/DesktopCreateDoc'
+
 
 function App() {
-  const [view, setView] = useState('home') 
+  const [view, setView] = useState('home')
+  const [uiMode, setUiMode] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search)
+      if (params.get('mode') === 'desktop') return 'desktop'
+      if (params.get('mode') === 'mobile') return 'mobile'
+      return localStorage.getItem('stccml_ui_mode') || 'mobile'
+    }
+    return 'mobile'
+  })
+
+  const switchUiMode = (mode) => {
+    setUiMode(mode)
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('stccml_ui_mode', mode)
+    }
+  }
+ 
 
   const [type, setType] = useState('expense')
   const [amount, setAmount] = useState('')
@@ -1162,6 +1184,318 @@ function App() {
     )
   }
 
+  if (uiMode === 'desktop') {
+    return (
+      <>
+        <input 
+          type="file"
+          ref={historyFileInputRef}
+          accept="image/*"
+          style={{ display: 'none' }}
+          onChange={(e) => handleHistoryFileUpload(e, uploadingRecordId)}
+        />
+        <DesktopLayout
+          view={view}
+          setView={setView}
+          balance={balance}
+          isLoading={isLoading}
+          handleRefreshData={handleRefreshData}
+          switchUiMode={switchUiMode}
+          setSelectedCategories={setSelectedCategories}
+          setSelectedTypeFilter={setSelectedTypeFilter}
+          setSelectedStatusFilter={setSelectedStatusFilter}
+          setSearchText={setSearchText}
+          setStartDate={setStartDate}
+          setEndDate={setEndDate}
+          setCurrentPage={setCurrentPage}
+          setSelectedIds={setSelectedIds}
+          setIsBatchEditing={setIsBatchEditing}
+          setInlineEditingId={setInlineEditingId}
+          setEditingDocId={setEditingDocId}
+          setDocType={setDocType}
+          setSelectedCustomerId={setSelectedCustomerId}
+          setIssuedBy={setIssuedBy}
+          setDocRemark={setDocRemark}
+          setPaymentPercentage={setPaymentPercentage}
+          setPaymentMethod={setPaymentMethod}
+          setPaymentRemark={setPaymentRemark}
+          setItems={setItems}
+          setEditingCustId={setEditingCustId}
+          setNewCustName={setNewCustName}
+          setNewCustContact={setNewCustContact}
+          setNewCustEmail={setNewCustEmail}
+          setNewCustPhone={setNewCustPhone}
+          setNewCustAddress={setNewCustAddress}
+          setNewCustStatus={setNewCustStatus}
+        >
+          {view === 'home' ? (
+            <DesktopHome
+              type={type}
+              setType={setType}
+              amount={amount}
+              setAmount={setAmount}
+              category={category}
+              setCategory={setCategory}
+              itemName={itemName}
+              setItemName={setItemName}
+              transactionDate={transactionDate}
+              setTransactionDate={setTransactionDate}
+              isReimbursed={isReimbursed}
+              setIsReimbursed={setIsReimbursed}
+              accountMethod={accountMethod}
+              setAccountMethod={setAccountMethod}
+              reimburser={reimburser}
+              setReimburser={setReimburser}
+              employees={employees}
+              activeEmployees={activeEmployees}
+              reimbursementMethod={reimbursementMethod}
+              setReimbursementMethod={setReimbursementMethod}
+              remark={remark}
+              setRemark={setRemark}
+              fileInputRef={fileInputRef}
+              setFile={setFile}
+              handleSubmit={handleSubmit}
+              resetForm={resetForm}
+              isLoading={isLoading}
+              balance={balance}
+              allRecords={allRecords}
+              handleDelete={handleDelete}
+              handleStartInlineEdit={handleStartInlineEdit}
+              setSelectedCategories={setSelectedCategories}
+              setSelectedTypeFilter={setSelectedTypeFilter}
+              setSelectedStatusFilter={setSelectedStatusFilter}
+              setSearchText={setSearchText}
+              setStartDate={setStartDate}
+              setEndDate={setEndDate}
+              setCurrentPage={setCurrentPage}
+              setSelectedIds={setSelectedIds}
+              setView={setView}
+            />
+          ) : view === 'all' ? (
+            <DesktopAllRecords
+              allRecords={allRecords}
+              filteredRecords={filteredRecords}
+              currentRecords={currentRecords}
+              selectedTypeFilter={selectedTypeFilter}
+              setSelectedTypeFilter={setSelectedTypeFilter}
+              selectedStatusFilter={selectedStatusFilter}
+              setSelectedStatusFilter={setSelectedStatusFilter}
+              currentCategoryFilterOptions={currentCategoryFilterOptions}
+              selectedCategories={selectedCategories}
+              setSelectedCategories={setSelectedCategories}
+              startDate={startDate}
+              setStartDate={setStartDate}
+              endDate={endDate}
+              setEndDate={setEndDate}
+              searchText={searchText}
+              setSearchText={setSearchText}
+              filteredTotalIncome={filteredTotalIncome}
+              filteredTotalExpense={filteredTotalExpense}
+              filteredNetBalance={filteredNetBalance}
+              selectedIds={selectedIds}
+              setSelectedIds={setSelectedIds}
+              handleSelectOne={handleSelectOne}
+              handleSelectAll={handleSelectAll}
+              selectedTotalIncome={selectedTotalIncome}
+              selectedTotalExpense={selectedTotalExpense}
+              selectedNetBalance={selectedNetBalance}
+              isBatchEditing={isBatchEditing}
+              setIsBatchEditing={setIsBatchEditing}
+              batchForm={batchForm}
+              setBatchForm={setBatchForm}
+              handleBatchUpdateSubmit={handleBatchUpdateSubmit}
+              handleBatchDelete={handleBatchDelete}
+              inlineEditingId={inlineEditingId}
+              setInlineEditingId={setInlineEditingId}
+              inlineForm={inlineForm}
+              setInlineForm={setInlineForm}
+              handleStartInlineEdit={handleStartInlineEdit}
+              handleSaveInlineEdit={handleSaveInlineEdit}
+              handleHistoryFileUpload={handleHistoryFileUpload}
+              historyFileInputRef={historyFileInputRef}
+              setUploadingRecordId={setUploadingRecordId}
+              handleDelete={handleDelete}
+              currentPage={currentPage}
+              setCurrentPage={setCurrentPage}
+              totalPages={totalPages}
+              recordsPerPage={recordsPerPage}
+              setRecordsPerPage={setRecordsPerPage}
+              employees={employees}
+              activeEmployees={activeEmployees}
+              isLoading={isLoading}
+              setView={setView}
+            />
+          ) : view === 'createDoc' ? (
+            <DesktopCreateDoc
+              editingDocId={editingDocId}
+              setEditingDocId={setEditingDocId}
+              docType={docType}
+              setDocType={setDocType}
+              docNumber={docNumber}
+              setDocNumber={setDocNumber}
+              documents={documents}
+              generateDocNumber={generateDocNumber}
+              customers={customers}
+              selectedCustomerId={selectedCustomerId}
+              setSelectedCustomerId={setSelectedCustomerId}
+              issueDate={issueDate}
+              setIssueDate={setIssueDate}
+              dueDate={dueDate}
+              setDueDate={setDueDate}
+              issuedBy={issuedBy}
+              setIssuedBy={setIssuedBy}
+              items={items}
+              addItemRow={addItemRow}
+              updateItem={updateItem}
+              removeItem={removeItem}
+              commonItemOptions={commonItemOptions}
+              rawSubtotal={rawSubtotal}
+              percentageNum={percentageNum}
+              paymentPercentage={paymentPercentage}
+              setPaymentPercentage={setPaymentPercentage}
+              finalTotalAmount={finalTotalAmount}
+              paymentMethod={paymentMethod}
+              setPaymentMethod={setPaymentMethod}
+              paymentRemark={paymentRemark}
+              setPaymentRemark={setPaymentRemark}
+              docRemark={docRemark}
+              setDocRemark={setDocRemark}
+              handleSaveDocument={handleSaveDocument}
+              isLoading={isLoading}
+              setView={setView}
+            />
+          ) : (
+            <div className="bg-[#F6F4EE] border border-[#BEB8AD] rounded-2xl p-6 max-w-5xl mx-auto shadow-sm">
+              {view === 'salary' ? (
+                <SalaryModule
+                  salaryEmployee={salaryEmployee}
+                  setSalaryEmployee={setSalaryEmployee}
+                  salaryAmount={salaryAmount}
+                  setSalaryAmount={setSalaryAmount}
+                  salaryMethod={salaryMethod}
+                  setSalaryMethod={setSalaryMethod}
+                  salaryDate={salaryDate}
+                  setSalaryDate={setSalaryDate}
+                  salaryRemark={salaryRemark}
+                  setSalaryRemark={setSalaryRemark}
+                  employees={employees}
+                  activeEmployees={activeEmployees}
+                  handlePaySalary={handlePaySalary}
+                  isLoading={isLoading}
+                  setView={setView}
+                />
+              ) : view === 'advances' ? (
+                <AdvancesModule
+                  employees={employees}
+                  activeEmployees={activeEmployees}
+                  advanceDetails={advanceDetails}
+                  isEmployeesExpanded={isEmployeesExpanded}
+                  setIsEmployeesExpanded={setIsEmployeesExpanded}
+                  isAdvanceHistoryExpanded={isAdvanceHistoryExpanded}
+                  setIsAdvanceHistoryExpanded={setIsAdvanceHistoryExpanded}
+                  newEmpName={newEmpName}
+                  setNewEmpName={setNewEmpName}
+                  newEmpRole={newEmpRole}
+                  setNewEmpRole={setNewEmpRole}
+                  handleAddEmployee={handleAddEmployee}
+                  editingEmpId={editingEmpId}
+                  editingEmpForm={editingEmpForm}
+                  setEditingEmpForm={setEditingEmpForm}
+                  handleStartEditEmployee={handleStartEditEmployee}
+                  handleSaveEditEmployee={handleSaveEditEmployee}
+                  setEditingEmpId={setEditingEmpId}
+                  handleMarkResigned={handleMarkResigned}
+                  handleDeleteEmployee={handleDeleteEmployee}
+                  handleRestoreEmployee={handleRestoreEmployee}
+                  selectedEmpIdForAdvance={selectedEmpIdForAdvance}
+                  setSelectedEmpIdForAdvance={setSelectedEmpIdForAdvance}
+                  advanceDate={advanceDate}
+                  setAdvanceDate={setAdvanceDate}
+                  advanceAmt={advanceAmt}
+                  setAdvanceAmt={setAdvanceAmt}
+                  advanceMethod={advanceMethod}
+                  setAdvanceMethod={setAdvanceMethod}
+                  advanceRemark={advanceRemark}
+                  setAdvanceRemark={setAdvanceRemark}
+                  handleAddAdvanceTransaction={handleAddAdvanceTransaction}
+                  editingAdvanceTxId={editingAdvanceTxId}
+                  editingAdvanceTxForm={editingAdvanceTxForm}
+                  setEditingAdvanceTxForm={setEditingAdvanceTxForm}
+                  handleStartEditAdvanceTx={handleStartEditAdvanceTx}
+                  handleSaveEditAdvanceTx={handleSaveEditAdvanceTx}
+                  setEditingAdvanceTxId={setEditingAdvanceTxId}
+                  handleDeleteAdvanceTransaction={handleDeleteAdvanceTransaction}
+                  setView={setView}
+                />
+              ) : view === 'itemOptions' ? (
+                <ItemOptionsModule
+                  commonItemOptions={commonItemOptions}
+                  newItemOptionName={newItemOptionName}
+                  setNewItemOptionName={setNewItemOptionName}
+                  handleAddItemOption={handleAddItemOption}
+                  editingItemOptionId={editingItemOptionId}
+                  editingItemOptionName={editingItemOptionName}
+                  setEditingItemOptionName={setEditingItemOptionName}
+                  setEditingItemOptionId={setEditingItemOptionId}
+                  handleUpdateItemOption={handleUpdateItemOption}
+                  handleDeleteItemOption={handleDeleteItemOption}
+                  setView={setView}
+                />
+              ) : view === 'documents' ? (
+                <DocumentsModule
+                  documents={documents}
+                  customers={customers}
+                  filteredDocuments={filteredDocuments}
+                  filteredDocsTotalAmount={filteredDocsTotalAmount}
+                  docFilterType={docFilterType}
+                  setDocFilterType={setDocFilterType}
+                  docFilterStatus={docFilterStatus}
+                  setDocFilterStatus={setDocFilterStatus}
+                  docFilterCustomerId={docFilterCustomerId}
+                  setDocFilterCustomerId={setDocFilterCustomerId}
+                  docFilterSearch={docFilterSearch}
+                  setDocFilterSearch={setDocFilterSearch}
+                  docFilterStartDate={docFilterStartDate}
+                  setDocFilterStartDate={setDocFilterStartDate}
+                  docFilterEndDate={docFilterEndDate}
+                  setDocFilterEndDate={setDocFilterEndDate}
+                  handleStartEditDocument={handleStartEditDocument}
+                  handleDeleteDocument={handleDeleteDocument}
+                  handleUpdateDocStatus={handleUpdateDocStatus}
+                  setSelectedPrintDoc={setSelectedPrintDoc}
+                  setView={setView}
+                />
+              ) : view === 'customers' ? (
+                <CustomersModule
+                  customers={customers}
+                  documents={documents}
+                  editingCustId={editingCustId}
+                  setEditingCustId={setEditingCustId}
+                  newCustName={newCustName}
+                  setNewCustName={setNewCustName}
+                  newCustContact={newCustContact}
+                  setNewCustContact={setNewCustContact}
+                  newCustEmail={newCustEmail}
+                  setNewCustEmail={setNewCustEmail}
+                  newCustPhone={newCustPhone}
+                  setNewCustPhone={setNewCustPhone}
+                  newCustAddress={newCustAddress}
+                  setNewCustAddress={setNewCustAddress}
+                  newCustStatus={newCustStatus}
+                  setNewCustStatus={setNewCustStatus}
+                  handleSaveCustomer={handleSaveCustomer}
+                  handleStartEditCustomer={handleStartEditCustomer}
+                  handleDeleteCustomer={handleDeleteCustomer}
+                  setView={setView}
+                />
+              ) : null}
+            </div>
+          )}
+        </DesktopLayout>
+      </>
+    )
+  }
+
   return (
     <div className="min-h-screen bg-gray-100 p-4 font-sans flex justify-center items-start pt-10 pb-10">
       <input 
@@ -1181,6 +1515,7 @@ function App() {
           balance={balance}
           isLoading={isLoading}
           handleRefreshData={handleRefreshData}
+          switchUiMode={switchUiMode}
           setSelectedCategories={setSelectedCategories}
           setSelectedTypeFilter={setSelectedTypeFilter}
           setSelectedStatusFilter={setSelectedStatusFilter}
