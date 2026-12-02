@@ -266,7 +266,7 @@ export default function DesktopAllRecords({
               className="px-2.5 py-2 rounded-lg bg-[#F6F4EE] border border-[#BEB8AD] text-xs"
             >
               <option value="">不更改報銷人</option>
-              {activeEmployees.map(emp => <option key={emp.id} value={emp.name}>{emp.name}</option>)}
+              {employees.map(emp => <option key={emp.id} value={emp.employee_name}>{emp.employee_name} {emp.role ? `[${emp.role}]` : ''}</option>)}
             </select>
             <select
               value={batchForm.reimbursement_method}
@@ -631,7 +631,7 @@ export default function DesktopAllRecords({
                           className="px-2 py-1.5 rounded-lg bg-[#F6F4EE] border border-[#BEB8AD] text-xs"
                         >
                           <option value="">報銷人...</option>
-                          {employees.map(emp => <option key={emp.id} value={emp.name}>{emp.name}</option>)}
+                          {employees.map(emp => <option key={emp.id} value={emp.employee_name}>{emp.employee_name} {emp.role ? `[${emp.role}]` : ''}</option>)}
                         </select>
                         <select
                           value={inlineForm.reimbursement_method}

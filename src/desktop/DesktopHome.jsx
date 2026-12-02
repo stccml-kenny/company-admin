@@ -260,8 +260,8 @@ export default function DesktopHome({
                     className="w-full px-3 py-2 min-h-[40px] rounded-xl bg-[#F6F4EE] border border-[#BEB8AD] text-sm text-[#111111]"
                   >
                     <option value="">選擇員工...</option>
-                    {activeEmployees.map(emp => (
-                      <option key={emp.id} value={emp.name}>{emp.name}</option>
+                    {employees.map(emp => (
+                      <option key={emp.id} value={emp.employee_name}>{emp.employee_name} {emp.role ? `[${emp.role}]` : ''}</option>
                     ))}
                   </select>
                 </div>
