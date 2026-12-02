@@ -114,7 +114,7 @@ export default function DesktopHome({
         </button>
 
         <button
-          onClick={() => goToAllWithFilter('all', 'unreimbursed')}
+          onClick={() => goToAllWithFilter('all', 'pending')}
           className="text-left bg-[#F6F4EE] border border-[#BEB8AD] hover:border-amber-600/50 rounded-2xl p-4 transition-colors"
         >
           <p className="text-xs font-semibold text-[#777777]">待處理（未報銷 / 未入賬）</p>

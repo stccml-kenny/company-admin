@@ -172,8 +172,8 @@ export default function DesktopAllRecords({
             className="px-3 py-2 min-h-[40px] rounded-xl bg-[#EDE9DF] border border-[#BEB8AD] text-sm text-[#111111]"
           >
             <option value="all">全部狀態</option>
-            <option value="reimbursed">已報銷 / 已入賬</option>
-            <option value="unreimbursed">未報銷 / 未入賬</option>
+            <option value="completed">已報銷 / 已入賬</option>
+            <option value="pending">未報銷 / 未入賬</option>
           </select>
 
           <input
